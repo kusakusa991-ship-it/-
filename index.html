@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KUSANAGI - 自己紹介 & チンチロ</title>
+    <title>KUSANAGI - チンチロ競技会 - L</title>
     <style>
         /* ゲーミング風ダーク背景 */
         body {
@@ -13,335 +13,643 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             overflow: hidden;
+            transition: filter 0.5s ease;
         }
 
-        /* 虹色グラデーションが回転して光るコンテナ */
-        .container {
-            text-align: center;
+        /* 絶望のモノクロ状態 */
+        body.despair { filter: grayscale(100%) brightness(60%); }
+
+        /* 画面全体の振動 */
+        @keyframes shake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-5px, 5px) rotate(-1deg); }
+            20% { transform: translate(5px, -5px) rotate(1deg); }
+            30% { transform: translate(-5px, -5px) rotate(-1deg); }
+            40% { transform: translate(5px, 5px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .shaking { animation: shake 0.15s ease-in-out infinite; }
+
+        h1 {
+            margin: 0 0 10px 0; font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase;
+            background: linear-gradient(to right, #ff3366, #ff9933, #33cc66, #3399ff, #9933ff, #ff3366);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: text-rainbow 3s linear infinite; text-align: center;
+        }
+        @keyframes text-rainbow { to { background-position: 200% center; } }
+
+        /* -------------------------------------------
+           画面全体のレイアウト
+           ------------------------------------------- */
+        .main-wrapper {
+            display: flex; /* 横並びにする */
+            width: 95vw;
+            height: 90vh;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* [左側] ランキング/設定コンテナ */
+        .ranking-container {
+            width: 350px; /* 固定幅 */
+            height: 100%; /* 全高 */
             background-color: rgba(10, 18, 14, 0.95);
-            padding: 40px;
+            padding: 20px;
             border-radius: 20px;
-            max-width: 400px;
-            width: 100%;
             backdrop-filter: blur(10px);
-            position: relative;
-            z-index: 1;
-            /* 枠線を虹色にグラデーションさせる設定 */
             border: 4px solid transparent;
             border-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet) 1;
             animation: rainbow-border 5s linear infinite;
+            overflow-y: auto; /* スクロール可能に */
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
         }
 
-        /* 虹色のグラデーションが流れるように変化するアニメーション */
+        /* [右側] お椀/アクションコンテナ */
+        .game-container {
+            flex-grow: 1; /* 残りの幅をすべて使う */
+            max-width: 600px;
+            height: 100%;
+            background-color: rgba(10, 18, 14, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 4px solid transparent;
+            border-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet) 1;
+            animation: rainbow-border 5s linear infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* 中央寄せ */
+            align-items: center;
+            box-sizing: border-box;
+        }
+
         @keyframes rainbow-border {
-            0% { border-image-source: linear-gradient(0deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
+            0%, 100% { border-image-source: linear-gradient(0deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
             50% { border-image-source: linear-gradient(180deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
-            100% { border-image-source: linear-gradient(360deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
-        }
-
-        h1 {
-            margin-bottom: 25px;
-            font-size: 2.4rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            /* 文字自体を虹色にする設定 */
-            background: linear-gradient(to right, #ff3366, #ff9933, #33cc66, #3399ff, #9933ff, #ff3366);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: text-rainbow 3s linear infinite;
-        }
-
-        @keyframes text-rainbow {
-            to { background-position: 200% center; }
         }
 
         /* 虹色アバター */
         .profile-img {
-            width: 110px;
-            height: 110px;
-            background-color: #0c120f;
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 3.5rem;
-            position: relative;
-            z-index: 2;
-            /* 綺麗な虹のシャドウ */
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+            width: 70px; height: 70px; background-color: #0c120f; border-radius: 50%;
+            margin: 0 auto 10px; display: flex; justify-content: center; align-items: center;
+            font-size: 2.5rem; position: relative; z-index: 2; box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
         }
-        
-        /* アバターの周りに回転する虹色のフチをつくる */
         .profile-img::before {
-            content: '';
-            position: absolute;
-            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            content: ''; position: absolute; top: -4px; left: -4px; right: -4px; bottom: -4px;
             background: linear-gradient(0deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f);
-            border-radius: 50%;
-            z-index: -1;
-            animation: spin 3s linear infinite;
+            border-radius: 50%; z-index: -1; animation: spin 3s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* テキストエリア */
+        .text-block {
+            text-align: left; background-color: rgba(5, 10, 8, 0.95); padding: 12px;
+            border-radius: 10px; margin-bottom: 15px; line-height: 1.5; border-left: 5px solid #2ed573;
+            font-size: 0.9rem;
+        }
+        .text-block p { margin: 6px 0; }
+        .text-block strong { color: #2ed573; }
+
+        /* 設定セクション */
+        .setup-controls { margin-bottom: 15px; text-align: center; }
+        .setup-controls label { font-size: 1rem; margin-right: 10px; color: #fff; }
+        .setup-controls input {
+            background: #0c120f; border: 2px solid #2ed573; color: #fff; padding: 6px;
+            border-radius: 8px; font-size: 1rem; width: 50px; text-align: center;
         }
 
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
+        /* ゲーム情報エリア */
+        .game-status-wrapper { text-align: center; margin-bottom: 15px; width: 100%; }
+        .game-status {
+            font-size: 1.2rem; color: #ffff00; margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
         }
+        .throw-status { font-size: 0.9rem; color: #aaa; }
 
-        /* プロフィールテキスト */
-        .profile-text {
-            text-align: left;
-            background-color: rgba(5, 10, 8, 0.95);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            line-height: 1.8;
-            border-left: 5px solid #2ed573;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+        /* お椀とダイス */
+        .bowl-wrapper { position: relative; width: 280px; height: 280px; margin: 0 auto 20px; }
+        .bowl {
+            width: 100%; height: 100%; border-radius: 50%; border: 8px solid #2e2e2e;
+            background: radial-gradient(circle at 50% 30%, #3a3a3a 0%, #1a1a1a 70%, #0d0d0d 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 10px 30px rgba(0,0,0,0.9);
+            position: relative; overflow: hidden; perspective: 600px;
         }
-        .profile-text p {
-            margin: 10px 0;
-            font-size: 1.05rem;
-        }
-        .profile-text strong {
-            color: #2ed573;
-        }
+        #sparkle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .bowl.gekiatsu { box-shadow: 0 0 30px #ff0055, inset 0 0 25px #ff0055; border-color: #ff0055; transition: all 0.3s; }
 
-        /* チンチロリンエリア */
-        .dice-area {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 30px;
-            height: 80px;
+        .dice-container {
+            width: 44px; height: 44px; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px);
+            transform-style: preserve-3d; transition: transform 0.15s;
         }
-        .dice {
-            width: 70px;
-            height: 70px;
-            background-color: #ffffff;
-            color: #000000;
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2.5rem;
-            font-weight: bold;
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-            transition: transform 0.1s ease;
+        .cube { width: 100%; height: 100%; position: absolute; transform-style: preserve-3d; }
+        .face {
+            position: absolute; width: 44px; height: 44px; background: #fff; border: 2px solid #1a1a1a;
+            border-radius: 6px; display: flex; justify-content: center; align-items: center;
+            font-size: 1.8rem; font-weight: bold; color: #000; backface-visibility: hidden;
         }
-        .dice.red {
-            color: #ff4757;
-        }
-        .rolling {
-            animation: shake 0.1s infinite;
-        }
-        @keyframes shake {
-            0% { transform: translate(2px, 1px) rotate(0deg); }
-            10% { transform: translate(-1px, -2px) rotate(-1deg); }
-            20% { transform: translate(-3px, 0px) rotate(1deg); }
-            30% { transform: translate(0px, 2px) rotate(0deg); }
-            40% { transform: translate(1px, -1px) rotate(1deg); }
-            50% { transform: translate(-1px, 2px) rotate(-1deg); }
-            60% { transform: translate(-3px, 1px) rotate(0deg); }
-            70% { transform: translate(2px, 1px) rotate(-1deg); }
-            80% { transform: translate(-1px, -1px) rotate(1deg); }
-            90% { transform: translate(2px, 2px) rotate(0deg); }
-            100% { transform: translate(1px, -2px) rotate(-1deg); }
-        }
+        .face.front  { transform: rotateY(0deg) translateZ(22px); }
+        .face.back   { transform: rotateY(180deg) translateZ(22px); }
+        .face.top    { transform: rotateX(90deg) translateZ(22px); }
+        .face.bottom { transform: rotateX(-90deg) translateZ(22px); }
+        .face.left   { transform: rotateY(-90deg) translateZ(22px); }
+        .face.right  { transform: rotateY(90deg) translateZ(22px); }
+        .face.one { color: #ff4757; font-size: 2.2rem; }
 
-        /* 常に虹色にウエーブして光るメインボタン */
+        /* 共通ボタン */
         button {
             background: linear-gradient(120deg, #ff3366, #ff9933, #33cc66, #3399ff, #9933ff, #ff3366);
-            background-size: 300% 300%;
-            color: #ffffff;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.3rem;
-            font-weight: 900;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-            transition: all 0.2s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            animation: rainbow-button 4s ease infinite;
+            background-size: 300% 300%; color: #fff; border: none; padding: 10px 25px;
+            font-size: 1.1rem; font-weight: 900; border-radius: 25px; cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); transition: all 0.2s;
+            text-transform: uppercase; letter-spacing: 1px; animation: rainbow-button 4s infinite;
+        }
+        @keyframes rainbow-button { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        button:hover { box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); transform: translateY(-2px); }
+        button:active { transform: translateY(1px); }
+        button:disabled { background: #555; animation: none; cursor: not-allowed; box-shadow: none; opacity: 0.6; }
+
+        /* PUSHボタン */
+        button.push-btn {
+            background: linear-gradient(120deg, #ff0055, #ffcc00, #ff0055); background-size: 200% auto;
+            box-shadow: 0 0 25px #ff0055; animation: push-pulse 0.4s infinite alternate;
+        }
+        @keyframes push-pulse { 0% { transform: scale(1); } 100% { transform: scale(1.08); box-shadow: 0 0 35px #ff0055; } }
+
+        .result-wrapper { text-align: center; min-height: 60px; margin-top: 15px; }
+        .result { font-size: 1.3rem; font-weight: bold; color: #2ed573; text-shadow: 0 0 8px #2ed573; margin-bottom: 10px; }
+        .result.fail { color: #7f8c8d; text-shadow: none; }
+        
+        .nav-btn { background: transparent; color: #fff; margin-top: 5px; padding: 5px 15px; font-size: 0.8rem; border: 2px solid #fff; animation: none; width: 100%; }
+        .nav-btn:hover { background-color: #fff; color: #050807; }
+
+        /* ランキング画面をコンテナ内に収める */
+        #ranking-view {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
-        @keyframes rainbow-button {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .ranking-list { list-style: none; padding: 0; margin: 0; text-align: left; flex-grow: 1; overflow-y: auto; }
+        .ranking-item {
+            background: rgba(20, 20, 20, 0.8); padding: 8px 10px; border-radius: 8px;
+            margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid #333; transition: all 0.3s;
         }
+        .ranking-item.top3 { border-color: #ffcc00; box-shadow: 0 0 8px rgba(255, 204, 0, 0.2); }
+        .ranking-item.winner { background: linear-gradient(90deg, rgba(255,204,0,0.15), rgba(20,20,20,0.8)); border-color: #ffcc00; }
+        
+        .rank-number { font-size: 1.2rem; font-weight: 900; color: #fff; width: 25px; text-align: center; }
+        .ranking-item.winner .rank-number { color: #ffcc00; text-shadow: 0 0 8px #ffcc00; }
+        
+        .player-info { flex-grow: 1; margin-left: 10px; overflow: hidden; }
+        .player-name { font-size: 1rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;}
+        .hand-name { font-size: 0.8rem; color: #aaa; margin-left: 5px; white-space: nowrap; }
+        
+        .payout-factor { font-size: 1rem; font-weight: bold; color: #2ed573; text-align: right; width: 35px;}
+        .ranking-item.winner .payout-factor { color: #ffcc00; font-size: 1.1rem; }
 
-        button:hover {
-            box-shadow: 0 0 35px rgba(255, 255, 255, 0.6);
-            transform: translateY(-3px) scale(1.05);
-        }
-        button:active {
-            transform: translateY(1px);
-        }
+        .ranking-controls { margin-top: 15px; display: flex; flex-direction: column; gap: 8px; }
 
-        .result {
-            margin-top: 30px;
-            font-size: 1.6rem;
-            font-weight: bold;
-            min-height: 40px;
-            color: #2ed573;
-            text-shadow: 0 0 10px rgba(46, 213, 115, 0.8);
+        /* カットイン */
+        .cutin-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85);
+            z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.15s;
         }
-        .back-btn {
-            background: transparent;
-            color: #ffffff;
-            margin-top: 20px;
-            padding: 8px 20px;
-            font-size: 0.9rem;
-            border: 2px solid #ffffff;
-            box-shadow: none;
-            animation: none;
+        .cutin-overlay.active { opacity: 1; pointer-events: auto; }
+        .cutin-text {
+            font-size: 5rem; font-weight: 900; color: #ff0055; text-style: italic; letter-spacing: -3px;
+            text-shadow: 0 0 10px #ff0055, 0 0 30px #ff0000, 0 0 50px #ffff00;
+            transform: scale(0) rotate(-15deg); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; flex-direction: column; align-items: center;
         }
-        .back-btn:hover {
-            background-color: #ffffff;
-            color: #050807;
-            box-shadow: 0 0 15px #ffffff;
-        }
+        .cutin-overlay.active .cutin-text { transform: scale(1) rotate(-8deg); animation: cutin-pulse 0.5s infinite alternate; }
+        .cutin-sub { font-size: 2rem; color: #ffff00; text-shadow: 0 0 15px #ff7700; margin-top: 10px; font-style: normal; }
+        @keyframes cutin-pulse { 0% { transform: scale(1) rotate(-8deg); } 100% { transform: scale(1.05) rotate(-8deg); } }
 
-        /* 非表示クラス */
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
     </style>
 </head>
-<body>
+<body id="body">
 
-<div class="container">
+<!-- 激熱カットイン -->
+<div id="cutin" class="cutin-overlay">
+    <div class="cutin-text" id="cutin-text">
+        DA-PA!!!
+        <div class="cutin-sub" id="cutin-sub">役名確定!!!</div>
+    </div>
+</div>
+
+<div class="main-wrapper" id="main-container">
     <!-- ==========================================
-         1. 自己紹介画面 (初期表示)
+         [左側] ランキング/設定コンテナ
          ========================================== -->
-    <div id="profile-screen">
-        <h1>PROFILE</h1>
-        <div class="profile-img">🎮</div>
-        <div class="profile-text">
-            <p><strong>名前：</strong> KUSANAGI</p>
-            <p><strong>趣味：</strong> ゲーム、野球</p>
-            <p><strong>一言：</strong> 自作のウェブ・チンチロゲームです！下のボタンから遊んでいってください！</p>
+    <div class="ranking-container">
+        
+        <!-- 自己紹介 & 設定 (初期表示) -->
+        <div id="setup-view">
+            <h1>PROFILE</h1>
+            <div class="profile-img">🎮</div>
+            <div class="text-block">
+                <p><strong>名前：</strong> KUSANAGI</p>
+                <p><strong>競技会：</strong> ここに常に結果が記録されるぞ！最大3回の正式ルールだ。</p>
+            </div>
+            
+            <div class="setup-controls">
+                <label for="player-count">人数 (2〜10):</label>
+                <input type="number" id="player-count" value="4" min="2" max="10">
+            </div>
+            
+            <button onclick="startRegistration()" style="width: 100%;">勝負を開始！</button>
         </div>
-        <button onclick="showGame()">ゲームで遊ぶ！</button>
+
+        <!-- 最終ランキング (ゲーム完了後に表示) -->
+        <div id="ranking-view" class="hidden">
+            <h1>最終ランキング</h1>
+            <div class="profile-img" style="width: 60px; height: 60px; font-size: 2rem;">🏆</div>
+            <ul id="ranking-list" class="ranking-list">
+                <!-- JavaScriptで生成 -->
+            </ul>
+            <div class="ranking-controls">
+                <button onclick="startRegistration()">同じ人数で再戦</button>
+                <button onclick="showSetup()" class="nav-btn">設定に戻る</button>
+            </div>
+        </div>
+
     </div>
 
     <!-- ==========================================
-         2. チンチロリン画面 (最初は非表示)
+         [右側] お椀/アクションコンテナ (常時表示)
          ========================================== -->
-    <div id="game-screen" class="hidden">
-        <h1>チンチロリン</h1>
-        <div class="dice-area">
-            <div id="dice1" class="dice">?</div>
-            <div id="dice2" class="dice">?</div>
-            <div id="dice3" class="dice">?</div>
-        </div>
-        <button onclick="playChinchiro()">サイコロを振る！</button>
-        <div id="result" class="result">勝負開始！</div>
+    <div class="game-container">
+        <h1>チンチロ競技会</h1>
         
-        <button onclick="showProfile()" class="back-btn">自己紹介に戻る</button>
+        <div id="active-player-info-wrapper" class="game-status-wrapper">
+            <div id="active-player-info" class="game-status">1人練習モード</div>
+            <div id="throw-count-info" class="throw-status">（何度でも振れます）</div>
+        </div>
+
+        <div class="bowl-wrapper">
+            <div class="bowl" id="bowl">
+                <div id="dice1" class="dice-container"><div class="cube"><div class="face front one">1</div><div class="face back">6</div><div class="face top">5</div><div class="face bottom">2</div><div class="face left">3</div><div class="face right">4</div></div></div>
+                <div id="dice2" class="dice-container"><div class="cube"><div class="face front one">1</div><div class="face back">6</div><div class="face top">5</div><div class="face bottom">2</div><div class="face left">3</div><div class="face right">4</div></div></div>
+                <div id="dice3" class="dice-container"><div class="cube"><div class="face front one">1</div><div class="face back">6</div><div class="face top">5</div><div class="face bottom">2</div><div class="face left">3</div><div class="face right">4</div></div></div>
+            </div>
+            <canvas id="sparkle-canvas"></canvas>
+        </div>
+
+        <div class="result-wrapper">
+            <button id="action-button" onclick="playChinchiro()">ダイスを振る！</button>
+            <div id="result" class="result">お椀を振って結果を出そう！</div>
+        </div>
     </div>
 </div>
 
 <script>
-    // 画面切り替えの処理
-    function showGame() {
-        document.getElementById('profile-screen').classList.add('hidden');
-        document.getElementById('game-screen').classList.remove('hidden');
+    // --- 定数 & 状態管理 ---
+    const diceRotations = { 1: { x: 0, y: 0 }, 6: { x: 0, y: 180 }, 5: { x: -90, y: 0 }, 2: { x: 90, y: 0 }, 3: { x: 0, y: 90 }, 4: { x: 0, y: -90 } };
+    
+    const HAND_RANK = {
+        P_ZOROME:   { score: 60, name: "ピンゾロ", factor: 5, gekiatsu: true },
+        ZOROME:     { score: 50, name: "ゾロ目",   factor: 3, gekiatsu: true },
+        SHIGORO:    { score: 40, name: "シゴロ",   factor: 2, gekiatsu: true },
+        NORMAL:     { score: 30, name: "目",       factor: 1, gekiatsu: false },
+        YAKUNASHI:  { score: 20, name: "役なし",   factor: 0, gekiatsu: false },
+        HIFUMI:     { score: 10, name: "ヒフミ",   factor: -2, gekiatsu: false }
+    };
+
+    let audioCtx = null;
+    let isRolling = false;
+    let gameState = {
+        totalPlayers: 0,
+        currentPlayerIndex: 0,
+        currentThrowCount: 0,
+        results: [],
+        gameActive: false // falseの時は無限お試しモード
+    };
+
+    // --- 音響システム ---
+    function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    function playSound(type) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        switch(type) {
+            case 'roll': osc.type='triangle'; osc.frequency.setValueAtTime(60+Math.random()*40, now); gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.01, now+0.08); osc.start(); osc.stop(now+0.08); break;
+            case 'stop': osc.type='sine'; osc.frequency.setValueAtTime(800, now); osc.frequency.exponentialRampToValueAtTime(150, now+0.1); gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now+0.1); osc.start(); osc.stop(now+0.1); break;
+            case 'win': const notes=[523, 659, 784, 1046]; notes.forEach((f,i)=>{ const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.type='triangle'; o.frequency.setValueAtTime(f, now+i*0.1); g.gain.setValueAtTime(0.15, now+i*0.1); g.gain.exponentialRampToValueAtTime(0.01, now+i*0.1+0.3); o.start(now+i*0.1); o.stop(now+i*0.1+0.35); }); break;
+        }
     }
 
-    function showProfile() {
-        document.getElementById('game-screen').classList.add('hidden');
-        document.getElementById('profile-screen').classList.remove('hidden');
+    // --- 火花システム ---
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let isSparking = false;
+    function resizeCanvas() { const p=canvas.parentElement; canvas.width=p.clientWidth; canvas.height=p.clientHeight; }
+    window.addEventListener('resize', resizeCanvas); resizeCanvas();
+    class Particle { constructor(x,y){this.x=x;this.y=y;this.size=Math.random()*3+1;const a=Math.random()*Math.PI*2;const s=Math.random()*4+2;this.vx=Math.cos(a)*s;this.vy=Math.sin(a)*s-1;this.color=`hsl(${Math.random()*30+15},100%,60%)`;this.alpha=1;this.decay=Math.random()*0.04+0.03;}update(){this.x+=this.vx;this.y+=this.vy;this.vy+=0.12;this.alpha-=this.decay;}draw(){ctx.save();ctx.globalAlpha=this.alpha;ctx.shadowBlur=8;ctx.shadowColor=this.color;ctx.fillStyle=this.color;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.restore();}}
+    function startSparkleLoop() { if(isSparking)return; isSparking=true; function loop(){if(!isSparking && particles.length===0){ctx.clearRect(0,0,canvas.width,canvas.height);return;}ctx.clearRect(0,0,canvas.width,canvas.height);if(isSparking){const d3=document.getElementById('dice3');const m=new WebKitCSSMatrix(window.getComputedStyle(d3).transform);const x=canvas.width/2+m.m41;const y=canvas.height/2+m.m42;for(let i=0;i<3;i++)particles.push(new Particle(x,y));}particles.forEach((p,i)=>{p.update();p.draw();if(p.alpha<=0)particles.splice(i,1);});requestAnimationFrame(loop);}loop(); }
+    function stopSparkleLoop() { isSparking = false; }
+
+    // --- UI & 画面遷移 ---
+    function showSetup() {
+        document.getElementById('setup-view').classList.remove('hidden');
+        document.getElementById('ranking-view').classList.add('hidden');
+        
+        document.getElementById('active-player-info').textContent = "1人練習モード";
+        document.getElementById('throw-count-info').textContent = "（何度でも振れます）";
+        
+        const btn = document.getElementById('action-button');
+        btn.disabled = false;
+        btn.textContent = "ダイスを振る！";
+        btn.classList.remove('push-btn');
+        btn.onclick = playChinchiro;
+
+        document.getElementById('ranking-list').innerHTML = ''; // ランキングをクリア
+
+        gameState.gameActive = false;
+        resetDicePosition();
     }
 
-    // チンチロリンの処理
-    function rollDiceAnimation() {
-        return new Promise(resolve => {
-            const diceElements = [
-                document.getElementById('dice1'),
-                document.getElementById('dice2'),
-                document.getElementById('dice3')
-            ];
+    // --- ゲームロジック ---
+    function startRegistration() {
+        initAudio();
+        const countInput = document.getElementById('player-count');
+        let count = parseInt(countInput.value);
+        if (isNaN(count) || count < 2) count = 2;
+        if (count > 10) count = 10;
+        
+        gameState = {
+            totalPlayers: count,
+            currentPlayerIndex: 0,
+            currentThrowCount: 0,
+            results: [],
+            gameActive: true
+        };
+        
+        // 左側のビューを切り替え
+        document.getElementById('setup-view').classList.add('hidden');
+        document.getElementById('ranking-view').classList.remove('hidden');
+        document.getElementById('ranking-controls').classList.add('hidden'); // ゲーム中は再戦ボタンを隠す
+        
+        resizeCanvas();
+        prepareNextTurn();
+    }
 
-            diceElements.forEach(el => el.classList.add('rolling'));
-            
-            let count = 0;
-            const interval = setInterval(() => {
-                diceElements.forEach(el => {
-                    const tempVal = Math.floor(Math.random() * 6) + 1;
-                    el.textContent = tempVal;
-                    if (tempVal === 1) {
-                        el.classList.add('red');
-                    } else {
-                        el.classList.remove('red');
-                    }
-                });
-                count++;
-                if (count > 10) {
-                    clearInterval(interval);
-                    diceElements.forEach(el => el.classList.remove('rolling'));
-                    resolve();
-                }
-            }, 80);
-        });
+    function prepareNextTurn() {
+        resetDicePosition();
+        document.getElementById('result').textContent = "振って！";
+        document.getElementById('result').classList.remove('fail');
+        
+        const playerNum = gameState.currentPlayerIndex + 1;
+        document.getElementById('active-player-info').textContent = `🎲 P ${playerNum} / ${gameState.totalPlayers}`;
+        updateThrowCountDisplay();
+        
+        const btn = document.getElementById('action-button');
+        btn.textContent = `振る！ (P${playerNum})`;
+        btn.disabled = false;
+        btn.classList.remove('push-btn');
+        btn.onclick = playChinchiro;
+    }
+
+    function updateThrowCountDisplay() {
+        document.getElementById('throw-count-info').textContent = `（${gameState.currentThrowCount + 1}回目 / 3）`;
     }
 
     async function playChinchiro() {
-        await rollDiceAnimation();
+        if (isRolling) return;
+        isRolling = true;
 
-        const d1 = Math.floor(Math.random() * 6) + 1;
-        const d2 = Math.floor(Math.random() * 6) + 1;
-        const d3 = Math.floor(Math.random() * 6) + 1;
+        initAudio(); // ユーザー操作のタイミングでAudioContextをアクティブに
 
-        updateDiceUI(1, d1);
-        updateDiceUI(2, d2);
-        updateDiceUI(3, d3);
+        const btn = document.getElementById('action-button');
+        const resultDiv = document.getElementById('result');
+        const bowl = document.getElementById('bowl');
+        const body = document.getElementById('body');
 
-        const resultText = judgeHand(d1, d2, d3);
-        document.getElementById('result').textContent = resultText;
-    }
+        body.classList.remove('despair');
+        resultDiv.classList.remove('fail');
+        bowl.classList.remove('gekiatsu');
+        btn.disabled = true;
+        btn.classList.remove('push-btn');
+        btn.textContent = "抽選中...";
+        stopSparkleLoop();
 
-    function updateDiceUI(id, val) {
-        const el = document.getElementById(`dice${id}`);
-        el.textContent = val;
-        if (val === 1) {
-            el.classList.add('red');
-        } else {
-            el.classList.remove('red');
+        // 【ガチ抽選】
+        const d = [Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1];
+
+        const isTrueTwoSame = (d[0]===d[1] || d[1]===d[2] || d[0]===d[2]);
+        const handCheck = analyzeHand(d[0], d[1], d[2]);
+
+        if (isTrueTwoSame && handCheck.handRank.gekiatsu) {
+            startSparkleLoop();
+            bowl.classList.add('gekiatsu');
+            resultDiv.innerHTML = `<span style="color: #ff0055; text-shadow: 0 0 10px #ff0055;">🔥 激 熱 🔥</span>`;
         }
-    }
 
-    function judgeHand(d1, d2, d3) {
-        const dice = [d1, d2, d3].sort((a, b) => a - b);
+        // 通常速度のアニメーション
+        resultDiv.textContent = "コロンコロン...";
+        await rollDiceAnimation(0);
+        updateFinal3DDice(1, d[0], -55, -20); playSound('stop');
+        await rollDiceAnimation(1);
+        updateFinal3DDice(2, d[1], 0, 15); playSound('stop');
+        await rollDiceAnimation(2);
+        updateFinal3DDice(3, d[2], 55, -20); playSound('stop');
+
+        stopSparkleLoop();
+
+        // 役判定
+        const handResult = analyzeHand(d[0], d[1], d[2]);
         
-        if (dice[0] === 1 && dice[1] === 1 && dice[2] === 1) {
-            return "【ピンゾロ】最強の役！（5倍払い）";
+        // 結果表示演出
+        if (handResult.handRank.factor > 1) { playSound('win'); triggerCutin(handResult.handRank.name); }
+        else if (handResult.handRank === HAND_RANK.YAKUNASHI) { resultDiv.classList.add('fail'); }
+        else { playSound('stop'); }
+        
+        resultDiv.textContent = handResult.text;
+
+        // --- ルール処理 ---
+        if (gameState.gameActive) {
+            // 左側のランキングを常時更新 (対戦モード時のみ記録)
+            updateRealtimeRanking(handResult, d);
+
+            const playerConfirmedHand = (handResult.handRank !== HAND_RANK.YAKUNASHI);
+            const playerLastThrow = (gameState.currentThrowCount === 2);
+
+            if (playerConfirmedHand || playerLastThrow) {
+                // 役が確定した、または3回振り終わった場合
+                btn.disabled = false;
+                btn.classList.remove('push-btn');
+                
+                // 最後のプレイヤーだったか判定
+                if (gameState.currentPlayerIndex + 1 < gameState.totalPlayers) {
+                    const nextPlayerNum = gameState.currentPlayerIndex + 2;
+                    btn.textContent = `P${nextPlayerNum} へ交代`;
+                    btn.onclick = () => {
+                        gameState.currentPlayerIndex++;
+                        gameState.currentThrowCount = 0;
+                        prepareNextTurn();
+                    };
+                } else {
+                    btn.textContent = "全日程終了！";
+                    btn.onclick = showFinalRanking;
+                }
+            } else {
+                // 目が出ず、まだ振れる場合、再挑戦へ
+                gameState.currentThrowCount++;
+                btn.disabled = false;
+                btn.textContent = `${gameState.currentThrowCount + 1}回目を振る`;
+                btn.onclick = playChinchiro;
+                updateThrowCountDisplay();
+            }
+        } else {
+            // お試しモード（gameActiveがfalse）なら、振り終わったらボタンを元に戻していつでも再挑戦できるようにする
+            btn.disabled = false;
+            btn.textContent = "もう一度振る！";
+            btn.onclick = playChinchiro;
         }
-        if (dice[0] === dice[1] && dice[1] === dice[2]) {
-            return `【ゾロ目 (${dice[0]})】強力な役！（3倍払い）`;
-        }
-        if (dice[0] === 4 && dice[1] === 5 && dice[2] === 6) {
-            return "【シゴロ】勝ち確定 of 勝ち！（2倍払い）";
-        }
-        if (dice[0] === 1 && dice[1] === 2 && dice[2] === 3) {
-            return "【ヒフミ】負け確定…（2倍払い）";
-        }
-        if (dice[0] === dice[1]) {
-            return `【${dice[2]}の目】`;
-        }
-        if (dice[1] === dice[2]) {
-            return `【${dice[0]}の目】`;
-        }
-        if (dice[0] === dice[2]) {
-            return `【${dice[1]}の目】`;
-        }
-        return "【役なし】もう一度！";
+        
+        isRolling = false;
     }
+
+    // 左側のコンテナ内に、現在の勝負状況をリアルタイムに上書きして表示する
+    function updateRealtimeRanking(newHandRes, newDice) {
+        const playerNum = gameState.currentPlayerIndex + 1;
+        const currentResult = {
+            name: `P ${playerNum}`,
+            dice: newDice,
+            handName: newHandRes.handRank.name,
+            score: newHandRes.score,
+            factor: newHandRes.handRank.factor,
+            throws: gameState.currentThrowCount + 1
+        };
+
+        const existingIdx = gameState.results.findIndex(res => res.name === currentResult.name);
+        if (existingIdx !== -1) {
+            gameState.results[existingIdx] = currentResult;
+        } else {
+            gameState.results.push(currentResult);
+        }
+
+        renderRankingList();
+    }
+
+    // 全員の抽選が完了した後の最終ランキング表示
+    function showFinalRanking() {
+        gameState.gameActive = false; // 勝負終了
+
+        // ランキングリストを表示し、再戦ボタンを表示
+        renderRankingList();
+        document.getElementById('ranking-controls').classList.remove('hidden');
+
+        // お椀エリアを整理
+        document.getElementById('action-button').disabled = true;
+        document.getElementById('action-button').textContent = "競技会終了！";
+        document.getElementById('result').textContent = "左の最終順位を見て！";
+        body.classList.remove('despair');
+        resetDicePosition();
+        playSound('win');
+    }
+
+    // ランキングリストをHTMLに描画する共通関数
+    function renderRankingList() {
+        const sorted = [...gameState.results].sort((a, b) => b.score - a.score);
+        
+        const listEl = document.getElementById('ranking-list');
+        listEl.innerHTML = '';
+        
+        sorted.forEach((res, index) => {
+            const rank = index + 1;
+            const li = document.createElement('li');
+            li.className = 'ranking-item';
+            if (rank <= 3) li.classList.add('top3');
+            if (rank === 1 && !gameState.gameActive) li.classList.add('winner'); // 優勝者は勝負終了後のみ
+            
+            const factorText = res.factor >= 0 ? `x${res.factor}` : `${res.factor}`;
+            
+            li.innerHTML = `
+                <div class="rank-number">${rank}</div>
+                <div class="player-info">
+                    <span class="player-name">${res.name}</span>
+                    <span class="hand-name">${res.handName} （${res.throws}回目）</span>
+                </div>
+                <div class="payout-factor">${factorText}</div>
+            `;
+            listEl.appendChild(li);
+        });
+    }
+
+    // アニメーション関数
+    function rollDiceAnimation(stopCounts) {
+        return new Promise(resolve => {
+            const el = [document.getElementById('dice1'), document.getElementById('dice2'), document.getElementById('dice3')];
+            const p = el.map((e,i)=>({ x:0,y:0,vx:(Math.random()-0.5)*20,vy:(Math.random()-0.5)*20,rx:Math.random()*360,ry:Math.random()*360,rz:Math.random()*360,vrx:(Math.random()-0.5)*70,vry:(Math.random()-0.5)*70,vrz:(Math.random()-0.5)*70,e:e }));
+            let f = 0; const maxF = 25;
+            const timer = setInterval(()=>{
+                if(f%3===0){ let active=false; for(let i=0;i<3;i++)if(i>=stopCounts)active=true; if(active)playSound('roll'); }
+                p.forEach((d,i)=>{
+                    if(i<stopCounts)return;
+                    d.x+=d.vx; d.y+=d.vy; d.rx+=d.vrx; d.ry+=d.vry; d.rz+=d.vrz;
+                    const dist=Math.sqrt(d.x*d.x+d.y*d.y);
+                    if(dist>90){ const nx=d.x/dist, ny=d.y/dist; d.x=nx*90; d.y=ny*90; const dot=d.vx*nx+d.vy*ny; d.vx=(d.vx-2*dot*nx)*0.8; d.vy=(d.vy-2*dot*ny)*0.8; const v=90; d.vrx=(Math.random()-0.5)*v; d.vry=(Math.random()-0.5)*v; d.vrz=(Math.random()-0.5)*v; }
+                    d.vx*=0.96; d.vy*=0.96; d.vx-=d.x*0.08; d.vy-=d.y*0.08;
+                    const s=(1+Math.sin(f*0.2)*0.15);
+                    d.e.style.transform = `translate3d(${d.x}px,${d.y}px,0) rotateX(${d.rx}deg) rotateY(${d.ry}deg) rotateZ(${d.rz}deg) scale(${s})`;
+                });
+                if(++f>=maxF){ clearInterval(timer); resolve(); }
+            }, 45);
+        });
+    }
+
+    function updateFinal3DDice(id, val, tx, ty) {
+        const el = document.getElementById(`dice${id}`);
+        const rot = diceRotations[val];
+        el.style.transform = `translate3d(${tx}px,${ty}px,0) rotateX(${rot.x}deg) rotateY(${rot.y}deg) rotateZ(${(Math.random()-0.5)*20}deg)`;
+    }
+    
+    function resetDicePosition() {
+        const bowl=document.getElementById('bowl'), body=document.getElementById('body');
+        bowl.classList.remove('gekiatsu'); body.classList.remove('despair');
+        updateFinal3DDice(1,1,-55,-20); updateFinal3DDice(2,1,0,15); updateFinal3DDice(3,1,55,-20);
+        stopSparkleLoop();
+    }
+    
+    function triggerCutin(name) {
+        const ov=document.getElementById('cutin'); document.getElementById('cutin-sub').textContent=`${name}確定!!!`;
+        ov.classList.add('active'); document.getElementById('body').classList.add('shaking');
+        setTimeout(()=>{ ov.classList.remove('active'); document.getElementById('body').classList.remove('shaking'); }, 2000);
+    }
+
+    function analyzeHand(d1, d2, d3) {
+        const dice = [d1, d2, d3].sort((a, b) => a - b);
+        if (dice[0] === 1 && dice[1] === 1 && dice[2] === 1) return { text: `【${HAND_RANK.P_ZOROME.name}】`, handRank: HAND_RANK.P_ZOROME, score: HAND_RANK.P_ZOROME.score };
+        if (dice[0] === dice[1] && dice[1] === dice[2]) return { text: `【${dice[0]}の${HAND_RANK.ZOROME.name}】`, handRank: HAND_RANK.ZOROME, score: HAND_RANK.ZOROME.score + dice[0] };
+        if (dice[0] === 4 && dice[1] === 5 && dice[2] === 6) return { text: `【${HAND_RANK.SHIGORO.name}】`, handRank: HAND_RANK.SHIGORO, score: HAND_RANK.SHIGORO.score };
+        if (dice[0] === 1 && dice[1] === 2 && dice[2] === 3) return { text: `【${HAND_RANK.HIFUMI.name}】`, handRank: HAND_RANK.HIFUMI, score: HAND_RANK.HIFUMI.score };
+        
+        let eye = 0;
+        if (dice[0] === dice[1]) eye = dice[2];
+        else if (dice[1] === dice[2]) eye = dice[0];
+        else if (dice[0] === dice[2]) eye = dice[1];
+        
+        if (eye > 0) return { text: `【${eye}の${HAND_RANK.NORMAL.name}】`, handRank: HAND_RANK.NORMAL, score: HAND_RANK.NORMAL.score + eye };
+        return { text: `【${HAND_RANK.YAKUNASHI.name}】`, handRank: HAND_RANK.YAKUNASHI, score: HAND_RANK.YAKUNASHI.score };
+    }
+
+    // ページロード時：お試しモード（すぐに振れる）の状態で開始
+    window.addEventListener('DOMContentLoaded', () => {
+        showSetup();
+    });
 </script>
 
 </body>
