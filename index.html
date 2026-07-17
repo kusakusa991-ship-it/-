@@ -3,32 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ウェブ・チンチロ</title>
+    <title>KUSANAGI - 自己紹介 & チンチロ</title>
     <style>
+        /* ゲーミング風ダーク背景 */
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            background-color: #1a1a1a;
+            font-family: 'Impact', 'Helvetica Neue', Arial, sans-serif;
+            background: radial-gradient(circle, #0e1a14 0%, #020504 100%);
             color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
+            overflow: hidden;
         }
+
+        /* 虹色グラデーションが回転して光るコンテナ */
         .container {
             text-align: center;
-            background-color: #2a2a2a;
+            background-color: rgba(10, 18, 14, 0.95);
             padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-radius: 20px;
             max-width: 400px;
             width: 100%;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+            /* 枠線を虹色にグラデーションさせる設定 */
+            border: 4px solid transparent;
+            border-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet) 1;
+            animation: rainbow-border 5s linear infinite;
         }
+
+        /* 虹色のグラデーションが流れるように変化するアニメーション */
+        @keyframes rainbow-border {
+            0% { border-image-source: linear-gradient(0deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
+            50% { border-image-source: linear-gradient(180deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
+            100% { border-image-source: linear-gradient(360deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f); }
+        }
+
         h1 {
-            margin-bottom: 30px;
-            color: #ff4757;
-            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+            margin-bottom: 25px;
+            font-size: 2.4rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            /* 文字自体を虹色にする設定 */
+            background: linear-gradient(to right, #ff3366, #ff9933, #33cc66, #3399ff, #9933ff, #ff3366);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-rainbow 3s linear infinite;
         }
+
+        @keyframes text-rainbow {
+            to { background-position: 200% center; }
+        }
+
+        /* 虹色アバター */
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            background-color: #0c120f;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.5rem;
+            position: relative;
+            z-index: 2;
+            /* 綺麗な虹のシャドウ */
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+        }
+        
+        /* アバターの周りに回転する虹色のフチをつくる */
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: linear-gradient(0deg, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00, #ff7f00, #ff007f);
+            border-radius: 50%;
+            z-index: -1;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* プロフィールテキスト */
+        .profile-text {
+            text-align: left;
+            background-color: rgba(5, 10, 8, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            border-left: 5px solid #2ed573;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+        }
+        .profile-text p {
+            margin: 10px 0;
+            font-size: 1.05rem;
+        }
+        .profile-text strong {
+            color: #2ed573;
+        }
+
+        /* チンチロリンエリア */
         .dice-area {
             display: flex;
             justify-content: space-around;
@@ -38,15 +120,15 @@
         .dice {
             width: 70px;
             height: 70px;
-            background-color: white;
-            color: black;
+            background-color: #ffffff;
+            color: #000000;
             border-radius: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 2.5rem;
             font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
             transition: transform 0.1s ease;
         }
         .dice.red {
@@ -68,48 +150,116 @@
             90% { transform: translate(2px, 2px) rotate(0deg); }
             100% { transform: translate(1px, -2px) rotate(-1deg); }
         }
+
+        /* 常に虹色にウエーブして光るメインボタン */
         button {
-            background-color: #ff4757;
-            color: white;
+            background: linear-gradient(120deg, #ff3366, #ff9933, #33cc66, #3399ff, #9933ff, #ff3366);
+            background-size: 300% 300%;
+            color: #ffffff;
             border: none;
             padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
+            font-size: 1.3rem;
+            font-weight: 900;
             border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
             transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: rainbow-button 4s ease infinite;
         }
+
+        @keyframes rainbow-button {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         button:hover {
-            background-color: #ff6b81;
-            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.6);
+            transform: translateY(-3px) scale(1.05);
         }
         button:active {
             transform: translateY(1px);
         }
+
         .result {
             margin-top: 30px;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: bold;
             min-height: 40px;
             color: #2ed573;
+            text-shadow: 0 0 10px rgba(46, 213, 115, 0.8);
+        }
+        .back-btn {
+            background: transparent;
+            color: #ffffff;
+            margin-top: 20px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            border: 2px solid #ffffff;
+            box-shadow: none;
+            animation: none;
+        }
+        .back-btn:hover {
+            background-color: #ffffff;
+            color: #050807;
+            box-shadow: 0 0 15px #ffffff;
+        }
+
+        /* 非表示クラス */
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>チンチロリン</h1>
-    <div class="dice-area">
-        <div id="dice1" class="dice">?</div>
-        <div id="dice2" class="dice">?</div>
-        <div id="dice3" class="dice">?</div>
+    <!-- ==========================================
+         1. 自己紹介画面 (初期表示)
+         ========================================== -->
+    <div id="profile-screen">
+        <h1>PROFILE</h1>
+        <div class="profile-img">🎮</div>
+        <div class="profile-text">
+            <p><strong>名前：</strong> KUSANAGI</p>
+            <p><strong>趣味：</strong> ゲーム、野球</p>
+            <p><strong>一言：</strong> 自作のウェブ・チンチロゲームです！下のボタンから遊んでいってください！</p>
+        </div>
+        <button onclick="showGame()">ゲームで遊ぶ！</button>
     </div>
-    <button onclick="playChinchiro()">サイコロを振る！</button>
-    <div id="result" class="result">勝負開始！</div>
+
+    <!-- ==========================================
+         2. チンチロリン画面 (最初は非表示)
+         ========================================== -->
+    <div id="game-screen" class="hidden">
+        <h1>チンチロリン</h1>
+        <div class="dice-area">
+            <div id="dice1" class="dice">?</div>
+            <div id="dice2" class="dice">?</div>
+            <div id="dice3" class="dice">?</div>
+        </div>
+        <button onclick="playChinchiro()">サイコロを振る！</button>
+        <div id="result" class="result">勝負開始！</div>
+        
+        <button onclick="showProfile()" class="back-btn">自己紹介に戻る</button>
+    </div>
 </div>
 
 <script>
+    // 画面切り替えの処理
+    function showGame() {
+        document.getElementById('profile-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('hidden');
+    }
+
+    function showProfile() {
+        document.getElementById('game-screen').classList.add('hidden');
+        document.getElementById('profile-screen').classList.remove('hidden');
+    }
+
+    // チンチロリンの処理
     function rollDiceAnimation() {
         return new Promise(resolve => {
             const diceElements = [
@@ -176,10 +326,10 @@
             return `【ゾロ目 (${dice[0]})】強力な役！（3倍払い）`;
         }
         if (dice[0] === 4 && dice[1] === 5 && dice[2] === 6) {
-            return "【シゴロ】勝ち確定の役！（2倍払い）";
+            return "【シゴロ】勝ち確定 of 勝ち！（2倍払い）";
         }
         if (dice[0] === 1 && dice[1] === 2 && dice[2] === 3) {
-            return "【ヒフミ】負け確定の最弱役…（2倍払い）";
+            return "【ヒフミ】負け確定…（2倍払い）";
         }
         if (dice[0] === dice[1]) {
             return `【${dice[2]}の目】`;
@@ -190,7 +340,7 @@
         if (dice[0] === dice[2]) {
             return `【${dice[1]}の目】`;
         }
-        return "【役なし (目なし)】もう一度！";
+        return "【役なし】もう一度！";
     }
 </script>
 
